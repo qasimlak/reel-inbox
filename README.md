@@ -2,8 +2,10 @@
 
 [![Checks](https://github.com/qasimlak/reel-inbox/actions/workflows/checks.yml/badge.svg)](https://github.com/qasimlak/reel-inbox/actions/workflows/checks.yml)
 
-For the reels you save and never open again. Share one to the app and it writes down the summary, the steps or the
-recipe, so you can actually use it.
+Reel Inbox is an open source Android app that turns Instagram reels and YouTube videos into summaries, step-by-step
+guides and recipes with a shopping list. It is written in Flutter and uses Google Gemini.
+
+It is for the reels you save and never open again: share one to the app and get something you can use.
 
 ![Home, a reel, a cooking step and the kitchen page](docs/screens.png)
 
@@ -44,6 +46,28 @@ The app asks for your own Gemini key, which is free from Google. Then share a re
 - "Is it true?" is what Gemini knows. It does not look things up on the web.
 
 This project is not connected to Instagram, Meta, Google or Anthropic.
+
+## Built with
+
+- **Phone app:** Flutter and Dart, the Gemini API, and Kotlin for Android's Share menu and the home screen widget
+- **PC part (optional):** Python, Whisper for speech to text, SQLite, and an MCP server for Claude
+
+## For a semester or final year project
+
+You can use this as a starting point or as an example. It shows how to send text, sound, video and photos to an AI model,
+how to receive shares from other Android apps, how to support a right-to-left language, and how to test an AI app without
+a key.
+
+Some ideas that are not built yet:
+
+- Let "Is it true?" look things up on the web and name its sources
+- Replace Gemini with a model that runs on the phone, and measure how much worse or better it is
+- Test how often the summaries and recipes are right, with a set of videos you checked by hand
+- Get the app running on an iPhone, with a real Share extension
+- Add another language
+
+Ask your teacher whether building on an existing project is allowed, say clearly which part is yours, and keep the
+license.
 
 ## Contributing
 
