@@ -1,0 +1,42 @@
+name: reel_inbox
+description: "Turns the Instagram reels you share into text and a summary."
+publish_to: 'none'
+version: 0.5.0+5
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  app_links: ^7.2.2
+  crypto: ^3.0.8
+  cupertino_icons: ^1.0.8
+  file_selector: ^1.1.0
+  flutter:
+    sdk: flutter
+  flutter_local_notifications: ^22.0.0
+  flutter_localizations:
+    sdk: flutter
+  flutter_secure_storage: ^11.2.0
+  http: ^1.7.0
+  image_picker: ^1.2.4
+  path_provider: ^2.1.5
+  share_plus: ^13.3.1
+  shared_preferences: ^2.5.6
+  timezone: ^0.11.2
+  url_launcher: ^6.3.3
+  video_player: ^2.10.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  shared_preferences_platform_interface: ^2.4.2
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/fonts/LICENSE.txt
+  fonts:
+    - family: Poster
+      fonts:
+        - asset: assets/fonts/RobotoCondensed-Bold.ttf

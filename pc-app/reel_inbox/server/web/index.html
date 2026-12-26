@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Reel Inbox</title>
+<link rel="icon" href="/web/icon.svg">
+<link rel="apple-touch-icon" href="/web/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Reel Inbox">
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<header>
+  <h1>Reel Inbox</h1>
+  <button id="open-settings" class="quiet" hidden>Settings</button>
+</header>
+
+<main>
+  <form id="add" class="add">
+    <label for="link">Add a reel</label>
+    <div class="row">
+      <input id="link" name="text" type="text" placeholder="Paste a reel link" autocomplete="off" required>
+      <button type="submit">Add</button>
+    </div>
+    <input id="note" name="note" type="text" maxlength="2000" autocomplete="off"
+      placeholder="Why are you saving it? For example: build this for my website" aria-label="Why are you saving it?">
+    <p class="hint">Or <label class="link" for="file">add a video or screenshot</label> for private reels and photo posts.</p>
+    <input id="file" type="file" accept="video/*,image/*" class="away">
+  </form>
+
+  <nav aria-label="Show">
+    <div class="tabs" id="tabs">
+      <button data-tab="todo" aria-pressed="true">To do</button>
+      <button data-tab="done" aria-pressed="false">Done</button>
+      <button data-tab="waiting" aria-pressed="false">Saves and likes</button>
+    </div>
+    <input id="search" type="search" placeholder="Search" aria-label="Search reels">
+  </nav>
+
+  <p id="message" role="status" hidden></p>
+  <div id="list"></div>
+  <button id="more" class="quiet" hidden>Show more</button>
+</main>
+
+<dialog id="settings" aria-labelledby="settings-title">
+  <div class="dialog-head">
+    <h2 id="settings-title">Settings</h2>
+    <button id="close-settings" class="quiet">Close</button>
+  </div>
+
+  <section>
+    <h3>Connect a phone</h3>
+    <p>With the phone on the same Wi-Fi, scan this with its camera. Treat the code like a password.</p>
+    <p>If the phone cannot open it, check Windows Settings, Network &amp; internet, your connection: it must say
+      Private network.</p>
+    <div id="pairing" class="pairing"></div>
+  </section>
+
+  <section>
+    <h3>Bring in saves and likes</h3>
+    <p>Instagram does not let apps see these live, but it can export them. In Instagram's Accounts Center,
+      export your information as JSON and include only Saved and Likes.</p>
+    <button id="choose-export" type="button">Choose the export file</button>
+    <input id="export-file" type="file" accept=".zip,.json,.html" class="away" aria-label="Instagram export file">
+    <label>Folder to check for new exports
+      <input name="exports_folder" type="text" placeholder="For example G:\My Drive\Instagram"></label>
+    <label>How many of the newest to prepare after each import
+      <input name="import_prepare_limit" type="number" min="0" max="200"></label>
+  </section>
+
+  <section>
+    <h3>Claude</h3>
+    <label class="check"><input name="auto_summary" type="checkbox"> Let Claude summarise each new reel (uses your Claude plan)</label>
+    <label>Notes folder, for Claude on your phone
+      <input name="notes_folder" type="text" placeholder="For example G:\My Drive\Reel notes"></label>
+    <label>Speech accuracy
+      <select name="speech_model">
+        <option value="base">Fast</option>
+        <option value="small">Balanced</option>
+        <option value="medium">Better, slower (1.5 GB download)</option>
+        <option value="large-v3-turbo">Best for mixed languages (1.6 GB download)</option>
+      </select></label>
+  </section>
+  <p id="settings-message" role="status"></p>
+</dialog>
+
+<script src="/web/app.js"></script>
+</body>
+</html>

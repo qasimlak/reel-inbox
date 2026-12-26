@@ -1,0 +1,22 @@
+# Made while running or building
+__pycache__/
+.pytest_cache/
+.venv/
+build/
+.dart_tool/
+
+# Too large, or only for one person. Build the app with "phone-app/Build phone app.cmd".
+*.apk
+*.aab
+*.ipa
+
+# Notes only for you
+private/
+
+# Secrets: never upload these
+*.jks
+*.keystore
+key.properties
+.env
+.reel-inbox/
+.claude/

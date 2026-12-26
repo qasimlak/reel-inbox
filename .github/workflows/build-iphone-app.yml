@@ -1,0 +1,32 @@
+# Builds the iPhone app on one of GitHub's Macs. Steps for people: docs/IPHONE.md
+name: Build iPhone app
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.44.5
+      - name: Test and build
+        working-directory: phone-app
+        run: |
+          flutter pub get
+          flutter test
+          flutter build ios --release --no-codesign
+      # An .ipa is a zip with the app inside a folder called Payload. It is signed when installed.
+      - name: Pack
+        run: |
+          mkdir Payload
+          cp -R phone-app/build/ios/iphoneos/Runner.app Payload/
+          zip -qry ReelInbox.ipa Payload
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ReelInbox-iPhone
+          path: ReelInbox.ipa
+          if-no-files-found: error

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Reel Inbox</title>
+<link rel="apple-touch-icon" href="/web/icon-180.png">
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<header><h1>Reel Inbox</h1></header>
+<main class="connected">
+  <p>This phone can reach your PC.</p>
+
+  <section {no_android}>
+    <h2>Android</h2>
+    <ol>
+      <li><a class="link" href="/app.apk">Install the app</a>. Your phone asks you to allow installing from your browser.</li>
+      <li>Come back to this page and connect it.</li>
+    </ol>
+    <a class="button" href="{app_link}">Connect the app</a>
+  </section>
+
+  <section {no_iphone}>
+    <h2>iPhone: put the inbox on your home screen</h2>
+    <ol>
+      <li><a class="link" href="{inbox_link}">Open the inbox</a> in Safari.</li>
+      <li>Tap Safari's Share button, then <b>Add to Home Screen</b>.</li>
+    </ol>
+
+    <h2>iPhone: add Reel Inbox to the Share menu</h2>
+    <p>You do this once, in Apple's Shortcuts app. The wording can differ a little between iOS versions.</p>
+    <ol>
+      <li>Copy this address. It works like a password, so do not share it.
+        <input id="address" type="text" readonly value="{share_address}" aria-label="Your share address">
+        <button id="copy-address" type="button">Copy the address</button>
+        <span id="copied" role="status"></span></li>
+      <li><a class="link" href="shortcuts://create-shortcut">Start a new shortcut</a> and name it <b>Reel Inbox</b>.</li>
+      <li>Open its details with the <b>i</b> button and turn on <b>Show in Share Sheet</b>.</li>
+      <li>Add the action <b>Ask for Input</b>. As the question, type: What should Claude do with it?</li>
+      <li>Add the action <b>Get Contents of URL</b>. Paste the address as its URL. Open its options with the arrow, then set
+        <b>Method</b> to <b>POST</b> and <b>Request Body</b> to <b>JSON</b>.</li>
+      <li>In the same action, choose <b>Add new field</b>, then <b>Text</b>, two times:
+        <ul>
+          <li>Key <code>text</code>, and for its value pick <b>Shortcut Input</b></li>
+          <li>Key <code>note</code>, and for its value pick <b>Ask for Input</b></li>
+        </ul>
+        Type the keys in small letters.</li>
+      <li>Add the action <b>Show Notification</b>. Replace its text with <b>Contents of URL</b>.</li>
+      <li>Tap <b>Done</b>.</li>
+    </ol>
+    <p>To use it: in Instagram, tap Share, then <b>Share to</b>, and choose <b>Reel Inbox</b> in the list below the apps.
+      The first time, allow it to connect to your PC.</p>
+    <p>Your PC must be on, with Reel Inbox running, and your iPhone on the same Wi-Fi. If you see an error, share the reel
+      again later. If it stops working for good, your PC may have a new address: scan the code again and paste the new one.</p>
+  </section>
+</main>
+<script src="/web/connected.js"></script>
+</body>
+</html>
