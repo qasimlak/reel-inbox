@@ -5,9 +5,9 @@ Apple only lets iPhone apps be built on a Mac. GitHub can lend you one, so a Win
 
 ## 1. Build it
 
-1. Make a free account at github.com and a repository. Upload this project to it.
-2. Open **Actions > Build iPhone app > Run workflow**. A private repository has a monthly limit of free
-   minutes, and Mac minutes count for more than others.
+1. Fork this repository on GitHub.
+2. Open **Actions > Build iPhone app > Run workflow**. If GitHub asks, turn on Actions
+   for your fork first.
 3. When it is done, open the run and download **ReelInbox-iPhone**. Unzip it to get `ReelInbox.ipa`.
 
 ## 2. Install it

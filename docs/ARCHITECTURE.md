@@ -78,7 +78,9 @@ From `pc-app`: `uv run pytest`. From `phone-app`: `flutter test`, and
 `flutter test test/more_test.dart --plain-name "version without downloads" --dart-define=OWN_VIDEOS_ONLY=true`.
 
 - When Instagram downloads stop working, first update the downloader: `uv lock --upgrade-package yt-dlp`.
-- After changing the phone app, raise `version` in `phone-app/pubspec.yaml` and run `Build phone app.cmd`.
+- After changing the phone app, raise `version` in `phone-app/pubspec.yaml`, run `Build phone app.cmd`, and install the
+  new `ReelInbox.apk` over the old one. Reels stay, as long as it is signed with the same key. Until you make your own,
+  that is `.android/debug.keystore` in your user folder: keep a copy, and never upload it.
 - `flutter_local_notifications` stays on version 22 until the project moves to a newer Android build tool:
   version 23 needs Android platform 37, which the tool used now does not find.
 - Storage has no upgrade steps yet. Before adding a column to `store.py`, add an `ALTER TABLE` for people who
